@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER — 풀페이지 스타일 실물 데모</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--bg-canvas, #F7F7F5);
+      color: var(--ink-primary, #111110);
+      font-family: var(--font-sans, 'Pretendard Variable', sans-serif);
+      font-size: 14px;
+      line-height: var(--body-leading, 1.62);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button, input, select { font-family: inherit; }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      letter-spacing: var(--display-tracking);
+      line-height: 1.18;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .micro {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Core Component Primitives */
+    .sc-topbar {
+      height: 54px;
+      padding: 0 24px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .sc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 140ms cubic-bezier(0.2, 0, 0, 1), background 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .sc-btn-accent { background: var(--accent); color: var(--accent-ink); }
+    .sc-btn-accent:hover { opacity: 0.9; }
+    .sc-btn-outline {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+    .sc-btn-outline:hover { background: var(--bg-subtle); }
+    .sc-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .sc-pill.is-accent { background: var(--accent-subtle); color: var(--accent); }
+    .sc-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+    }
+
+    /* Layout 1: Master-Detail Fullscreen */
+    .ly-master {
+      display: grid;
+      grid-template-columns: 230px 320px 1fr;
+      min-height: 100vh;
+    }
+    .ly-master-nav {
+      padding: 20px 14px;
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ly-nav-item {
+      width: 100%;
+      padding: 9px 12px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-secondary);
+      text-align: left;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .ly-nav-item.is-active {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+    }
+    .ly-master-list {
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+    }
+    .ly-list-row {
+      width: 100%;
+      text-align: left;
+      padding: 18px 20px;
+      border: none;
+      border-bottom: 1px solid var(--border-hairline);
+      border-left: 2px solid transparent;
+      background: transparent;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+    .ly-list-row.is-active {
+      background: var(--accent-subtle);
+      border-left-color: var(--accent);
+    }
+    .ly-master-detail {
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Layout 2: Editorial Bento Fullscreen */
+    .ly-bento-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 28px 110px;
+    }
+    .ly-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .c7 { grid-column: span 7; }
+    .c5 { grid-column: span 5; }
+    .c4 { grid-column: span 4; }
+    .c8 { grid-column: span 8; }
+    .c12 { grid-column: span 12; }
+
+    /* Layout 3: Data Cockpit Fullscreen */
+    .ly-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .ly-kpi-cell {
+      padding: 22px 24px;
+      border-right: 1px solid var(--border-hairline);
+    }
+    .ly-kpi-cell:last-child { border-right: none; }
+    .ly-cockpit-main {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      min-height: calc(100vh - 165px);
+    }
+
+    /* Layout 4: Zen Canvas Fullscreen */
+    .ly-zen {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 28px 120px;
+    }
+
+    /* Layout 5: Split Workbench Fullscreen */
+    .ly-split {
+      display: grid;
+      grid-template-columns: 42% 58%;
+      min-height: calc(100vh - 54px);
+    }
+
+    /* Layout 6: Index & Inspector Fullscreen */
+    .ly-index {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      min-height: calc(100vh - 54px);
+    }
+    .ly-catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    /* Floating Minimal Switcher Dock */
+    .floating-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background: rgba(18, 18, 18, 0.92);
+      backdrop-filter: blur(12px);
+      color: #F4F3EE;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+      max-width: calc(100vw - 24px);
+      flex-wrap: wrap;
+    }
+    .floating-dock.is-collapsed {
+      left: auto;
+      right: 20px;
+      transform: none;
+    }
+    .dock-select {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F4F3EE;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .dock-select option { background: #181818; color: #F4F3EE; }
+    .dock-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: #F4F3EE;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dock-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .dock-btn.is-primary {
+      background: #F4F3EE;
+      color: #141414;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .dock-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translate(-50%, -12px);
+      background: #141414;
+      color: #FAF9F6;
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 9px 15px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 120;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 960px) {
+      .ly-master, .ly-cockpit-main, .ly-split, .ly-index { grid-template-columns: 1fr; }
+      .ly-kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .ly-bento-grid > * { grid-column: span 12 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="showcaseRoot"></div>
+
+  <!-- Collapsible Floating Control Dock -->
+  <div class="floating-dock" id="floatingDock">
+    <span class="dock-swatch" id="dockSwatch"></span>
+    <select class="dock-select" id="dockStyleSelect" aria-label="스타일 전환"></select>
+    <select class="dock-select" id="dockLayoutSelect" aria-label="레이아웃 전환"></select>
+    <button class="dock-btn is-primary" id="dockCopyPromptBtn" type="button">프롬프트 복사</button>
+    <a class="dock-btn" href="index.html">갤러리로</a>
+    <button class="dock-btn" id="dockToggleBtn" type="button" title="컨트롤바 접기">접기</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="catalog/styles-bundle.js"></script>
+  <script src="design-system-data.js"></script>
+  <script>
+    (() => {
+      const DATA = window.ATELIER_DATA;
+      const params = new URLSearchParams(window.location.search);
+      const palettes = DATA.getPalettes();
+
+      const initialPalette = palettes.find((p) => p.id === params.get("style")) || palettes[0];
+      const state = {
+        styleId: initialPalette.id,
+        layoutId: params.get("layout") || initialPalette.recommendedLayout,
+        typoId: params.get("typo") || initialPalette.recommendedTypo,
+        dockCollapsed: false,
+        selectedDoc: 0,
+        tf: "1M",
+        monthlySave: 150,
+        years: 12,
+        rate: 7.0,
+        selectedObj: 0
+      };
+
+      function getStyle() { return DATA.getPalettes().find((p) => p.id === state.styleId) || DATA.getPalettes()[0]; }
+      function getLayout() { return DATA.layouts.find((l) => l.id === state.layoutId) || DATA.layouts[0]; }
+      function getTypo() { return DATA.typographies.find((t) => t.id === state.typoId) || DATA.typographies[0]; }
+
+      let toastTimer = null;
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("is-visible"), 2000);
+      }
+
+      function applyTokens(style, typo) {
+        const t = style.tokens;
+        const r = document.documentElement.style;
+        r.setProperty("--bg-canvas", t.bgCanvas);
+        r.setProperty("--bg-surface", t.bgSurface);
+        r.setProperty("--bg-elevated", t.bgElevated);
+        r.setProperty("--bg-subtle", t.bgSubtle);
+        r.setProperty("--ink-primary", t.inkPrimary);
+        r.setProperty("--ink-secondary", t.inkSecondary);
+        r.setProperty("--ink-muted", t.inkMuted);
+        r.setProperty("--border-hairline", t.borderHairline);
+        r.setProperty("--border-strong", t.borderStrong);
+        r.setProperty("--accent", t.accent);
+        r.setProperty("--accent-ink", t.accentInk);
+        r.setProperty("--accent-subtle", t.accentSubtle);
+        r.setProperty("--status-positive", t.statusPositive);
+        r.setProperty("--status-warn", t.statusWarn);
+        r.setProperty("--status-danger", t.statusDanger);
+        r.setProperty("--radius-sm", t.radiusSm);
+        r.setProperty("--radius-md", t.radiusMd);
+        r.setProperty("--radius-lg", t.radiusLg);
+        r.setProperty("--shadow-card", t.shadowCard);
+        r.setProperty("--shadow-float", t.shadowFloat);
+        r.setProperty("--font-display", typo.displayFont);
+        r.setProperty("--font-sans", typo.bodyFont);
+        r.setProperty("--font-mono", typo.monoFont);
+        r.setProperty("--display-weight", typo.displayWeight);
+        r.setProperty("--display-tracking", typo.displayTracking);
+        r.setProperty("--body-leading", typo.bodyLineHeight);
+        document.title = `${style.name} (${style.nameKr}) — ATELIER 풀페이지 데모`;
+        document.getElementById("dockSwatch").style.background = t.accent;
+      }
+
+      function renderDock() {
+        const all = DATA.getPalettes();
+        const sSel = document.getElementById("dockStyleSelect");
+        sSel.innerHTML = all.map((p, i) => `<option value="${p.id}" ${p.id === state.styleId ? "selected" : ""}>${String(i + 1).padStart(2, "0")}. ${p.nameKr} (${p.name})</option>`).join("");
+        const lSel = document.getElementById("dockLayoutSelect");
+        lSel.innerHTML = DATA.layouts.map((l) => `<option value="${l.id}" ${l.id === state.layoutId ? "selected" : ""}>${l.nameKr}</option>`).join("");
+      }
+
+      function renderShowcase() {
+        const style = getStyle();
+        const layout = getLayout();
+        const typo = getTypo();
+        applyTokens(style, typo);
+
+        const root = document.getElementById("showcaseRoot");
+        if (layout.id === "master-detail") {
+          const docs = [
+            { id: "SPEC-01", title: `${style.nameKr} 시스템 설계 원칙`, tag: "확정", date: "12.31", body: `${style.tagline}. ${style.traits.join(" · ")}.`, kpis: [["카테고리", style.category || "표준"], ["극성", style.polarity.toUpperCase()], ["포인트", style.tokens.accent]] },
+            { id: "SPEC-02", title: "1px 헤어라인과 명도 계층 구조", tag: "검증 완료", date: "12.29", body: "두꺼운 블러 드롭 섀도우를 걷어내고 캔버스·서피스·엘리베이티드 3단계 명도 계단과 1px 헤어라인 보더만으로 화면의 질서를 구축했습니다.", kpis: [["캔버스", style.tokens.bgCanvas], ["서피스", style.tokens.bgSurface], ["모서리", style.tokens.radiusMd]] },
+            { id: "SPEC-03", title: "한글 타이포그래피 및 안티-패턴 가드", tag: "가이드", date: "12.27", body: `피해야 할 AI 클리셰: ${style.avoid}. 한글 어절 줄바꿈(keep-all)과 모든 수치의 tabular-nums 정렬을 강제합니다.`, kpis: [["타이포", typo.nameKr], ["행간", typo.bodyLineHeight], ["자간", typo.displayTracking]] }
+          ];
+          const cur = docs[state.selectedDoc] || docs[0];
+          root.innerHTML = `
+            <div class="ly-master">
+              <aside class="ly-master-nav">
+                <div style="padding:8px 12px 18px;">
+                  <div class="micro">${style.name.toUpperCase()}</div>
+                  <div style="font-weight:700; font-size:15px; margin-top:4px;">${style.nameKr}</div>
+                </div>
+                <button class="ly-nav-item is-active" type="button"><span>문서 스튜디오</span><span class="mono" style="font-size:11px; color:var(--ink-muted);">03</span></button>
+                <button class="ly-nav-item" type="button"><span>디자인 토큰</span><span class="mono" style="font-size:11px; color:var(--ink-muted);">16</span></button>
+                <button class="ly-nav-item" type="button"><span>시나리오 예시</span><span class="mono" style="font-size:11px; color:var(--ink-muted);">06</span></button>
+                <div style="margin-top:auto; padding:14px 12px; border-top:1px solid var(--border-hairline); font-size:12px; color:var(--ink-muted);">
+                  ${style.inspiration}
+                </div>
+              </aside>
+              <div class="ly-master-list">
+                <div class="sc-topbar" style="background:transparent;">
+                  <span class="micro">DOCUMENTS · 03</span>
+                  <span class="sc-pill is-accent">${style.category || "STANDARD"}</span>
+                </div>
+                ${docs.map((d, i) => `
+                  <button class="ly-list-row ${i === state.selectedDoc ? "is-active" : ""}" data-doc="${i}" type="button">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                      <span class="mono" style="font-size:11px; color:var(--ink-muted);">${d.id}</span>
+                      <span class="mono" style="font-size:11px; color:var(--ink-muted);">${d.date}</span>
+                    </div>
+                    <div style="font-size:14px; font-weight:600; margin-bottom:8px;">${d.title}</div>
+                    <span class="sc-pill">${d.tag}</span>
+                  </button>
+                `).join("")}
+              </div>
+              <main class="ly-master-detail">
+                <div class="sc-topbar">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="mono" style="font-size:11.5px; color:var(--ink-muted);">${cur.id}</span>
+                    <span class="sc-pill is-accent">${cur.tag}</span>
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    <button class="sc-btn sc-btn-outline" type="button">버전 기록</button>
+                    <button class="sc-btn sc-btn-accent" type="button">스펙 게시</button>
+                  </div>
+                </div>
+                <div style="padding:44px 48px; max-width:820px;">
+                  <div class="micro" style="margin-bottom:10px;">${style.demoScenario || "FULL-PAGE MASTER-DETAIL SHOWCASE"}</div>
+                  <h1 style="font-size:36px; margin-bottom:18px;">${cur.title}</h1>
+                  <p style="font-size:15px; color:var(--ink-secondary); margin:0 0 32px;">${cur.body}</p>
+                  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; padding-top:26px; border-top:1px solid var(--border-hairline);">
+                    ${cur.kpis.map(([k, v]) => `
+                      <div style="padding:16px 18px; background:var(--bg-canvas); border:1px solid var(--border-hairline); border-radius:var(--radius-sm);">
+                        <div class="micro">${k}</div>
+                        <div class="mono" style="font-size:17px; font-weight:600; margin-top:6px;">${v}</div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              </main>
+            </div>
+          `;
+        } else if (layout.id === "editorial-bento") {
+          root.innerHTML = `
+            <header class="sc-topbar">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span class="mono" style="font-weight:600; letter-spacing:0.12em;">${style.name.toUpperCase()}</span>
+                <span class="sc-pill">${style.nameKr}</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="sc-btn sc-btn-outline" type="button">아카이브</button>
+                <button class="sc-btn sc-btn-accent" type="button">새 에디션 발행</button>
+              </div>
+            </header>
+            <div class="ly-bento-shell">
+              <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; padding-bottom:24px; border-bottom:1px solid var(--border-hairline); flex-wrap:wrap;">
+                <div>
+                  <div class="micro">${style.inspiration}</div>
+                  <h1 style="font-size:clamp(30px, 4vw, 48px); margin-top:10px;">${typo.sampleTitle}</h1>
+                </div>
+                <p style="max-width:44ch; margin:0; color:var(--ink-secondary);">${style.tagline}</p>
+              </div>
+              <div class="ly-bento-grid">
+                <article class="sc-card c7" style="min-height:280px; display:flex; flex-direction:column; justify-content:space-between;">
+                  <div>
+                    <div class="micro">FOCAL STORY · 01</div>
+                    <h2 style="font-size:30px; margin-top:10px;">${style.demoScenario || style.nameKr + " 에디토리얼 시나리오"}</h2>
+                    <p style="color:var(--ink-secondary); margin:14px 0 0; max-width:52ch;">${style.traits.join(". ")}.</p>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding-top:18px; border-top:1px solid var(--border-hairline);">
+                    <span class="mono" style="font-size:11.5px; color:var(--ink-muted);">60-30-10 COLOR RATIO VERIFIED</span>
+                    <button class="sc-btn sc-btn-accent" type="button">상세 리포트</button>
+                  </div>
+                </article>
+                <article class="sc-card c5" style="display:flex; flex-direction:column; justify-content:space-between;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between;">
+                      <span class="micro">ENGAGEMENT INDEX</span>
+                      <span class="mono" style="color:var(--status-positive); font-size:12px;">+19.6%</span>
+                    </div>
+                    <div class="mono" style="font-size:44px; font-weight:500; margin:12px 0 6px;">96.4</div>
+                    <div style="color:var(--ink-secondary); font-size:13px;">독자 평균 체류 및 완독 품질 점수</div>
+                  </div>
+                  <svg viewBox="0 0 280 76" style="width:100%; height:76px; margin-top:18px;">
+                    <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="6,64 50,55 96,58 140,36 186,40 230,20 274,10" />
+                    <circle cx="274" cy="10" r="4" fill="var(--accent)" />
+                  </svg>
+                </article>
+                <article class="sc-card c4">
+                  <div class="micro">MATERIAL SWATCHES</div>
+                  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:16px 0;">
+                    <div style="height:48px; background:var(--bg-canvas); border:1px solid var(--border-hairline); border-radius:var(--radius-sm);"></div>
+                    <div style="height:48px; background:var(--bg-elevated); border:1px solid var(--border-hairline); border-radius:var(--radius-sm);"></div>
+                    <div style="height:48px; background:var(--ink-primary); border-radius:var(--radius-sm);"></div>
+                    <div style="height:48px; background:var(--accent); border-radius:var(--radius-sm);"></div>
+                  </div>
+                  <div class="mono" style="font-size:11.5px; color:var(--ink-muted);">${style.tokens.bgCanvas} · ${style.tokens.accent}</div>
+                </article>
+                <article class="sc-card c8">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:14px;">
+                    <span class="micro">CURATED HIGHLIGHTS</span>
+                    <span class="mono" style="font-size:11px; color:var(--ink-muted);">03 ENTRIES</span>
+                  </div>
+                  ${style.traits.map((tr, i) => `
+                    <div style="display:flex; justify-content:space-between; padding:11px 0; border-top:1px solid var(--border-hairline); font-size:13.5px;">
+                      <span><strong class="mono" style="color:var(--ink-muted); margin-right:12px;">0${i + 1}</strong>${tr}</span>
+                      <span class="sc-pill">핵심 원칙</span>
+                    </div>
+                  `).join("")}
+                </article>
+              </div>
+            </div>
+          `;
+        } else if (layout.id === "data-cockpit") {
+          const dataMap = {
+            "1W": { v: "₩148,200,000", d: "+2.8%", bars: [42, 50, 48, 62, 69, 71, 84] },
+            "1M": { v: "₩156,940,000", d: "+9.4%", bars: [34, 46, 44, 59, 68, 79, 93] },
+            "1Y": { v: "₩189,400,000", d: "+28.6%", bars: [24, 36, 48, 56, 70, 84, 98] }
+          };
+          const cur = dataMap[state.tf] || dataMap["1M"];
+          root.innerHTML = `
+            <header class="sc-topbar">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="mono" style="font-weight:600; letter-spacing:0.1em;">${style.name.toUpperCase()} COCKPIT</span>
+                <span class="sc-pill is-accent">LIVE TELEMETRY</span>
+              </div>
+              <div style="display:flex; gap:4px; background:var(--bg-subtle); padding:3px; border-radius:var(--radius-sm);">
+                ${["1W", "1M", "1Y"].map((tf) => `
+                  <button data-tf="${tf}" type="button" style="border:none; padding:5px 12px; border-radius:var(--radius-sm); font-family:var(--font-mono); font-size:11.5px; cursor:pointer; background:${state.tf === tf ? "var(--bg-surface)" : "transparent"}; color:${state.tf === tf ? "var(--ink-primary)" : "var(--ink-muted)"};">${tf}</button>
+                `).join("")}
+              </div>
+            </header>
+            <div class="ly-kpi-strip">
+              ${[
+                ["총 운용 자산", cur.v, cur.d, "var(--status-positive)"],
+                ["월간 순현금흐름", "+₩8,140,000", "+5.2%", "var(--status-positive)"],
+                ["연환산 변동성", "6.42%", "-0.6%p", "var(--ink-secondary)"],
+                ["유동성 비중", "16.4%", "목표 범위", "var(--ink-muted)"]
+              ].map(([k, v, d, c]) => `
+                <div class="ly-kpi-cell">
+                  <div class="micro">${k}</div>
+                  <div class="mono" style="font-size:24px; font-weight:600; margin-top:8px;">${v}</div>
+                  <div class="mono" style="font-size:12px; margin-top:4px; color:${c};">${d}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="ly-cockpit-main">
+              <section style="padding:32px; border-right:1px solid var(--border-hairline);">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:22px;">
+                  <div>
+                    <div class="micro">${style.demoScenario || "PERFORMANCE TELEMETRY"} · ${state.tf}</div>
+                    <h2 style="font-size:24px; margin-top:6px;">누적 성과 및 구간별 추이</h2>
+                  </div>
+                  <span class="mono" style="font-size:11.5px; color:var(--ink-muted);">60-30-10 RESTRAINED PALETTE</span>
+                </div>
+                <div class="sc-card" style="height:310px; display:flex; align-items:flex-end; gap:18px; padding:26px;">
+                  ${cur.bars.map((h, i) => `
+                    <div style="flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:8px;">
+                      <span class="mono" style="font-size:11px; color:var(--ink-muted);">${h}</span>
+                      <div style="width:100%; height:${h}%; background:${i === cur.bars.length - 1 ? "var(--accent)" : "var(--bg-elevated)"}; border-radius:var(--radius-sm) var(--radius-sm) 0 0; transition:height 200ms ease;"></div>
+                      <span class="mono" style="font-size:11px; color:var(--ink-muted);">P0${i + 1}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              </section>
+              <aside style="padding:28px; background:var(--bg-surface);">
+                <div class="micro" style="margin-bottom:16px;">ALLOCATION LEDGER</div>
+                ${[
+                  ["글로벌 인덱스 ETF", "46.8%", "₩73.4M"],
+                  ["국채 · 단기 채권", "26.2%", "₩41.1M"],
+                  ["배당 성장 코어", "18.6%", "₩29.2M"],
+                  ["현금성 유동 자산", "8.4%", "₩13.2M"]
+                ].map(([n, pct, amt]) => `
+                  <div style="padding:14px 0; border-bottom:1px solid var(--border-hairline);">
+                    <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:500;">
+                      <span>${n}</span>
+                      <span class="mono">${pct}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px; margin-top:8px;">
+                      <div style="flex:1; height:5px; background:var(--bg-subtle); border-radius:2px; overflow:hidden;">
+                        <div style="width:${pct}; height:100%; background:var(--accent);"></div>
+                      </div>
+                      <span class="mono" style="font-size:11.5px; color:var(--ink-muted);">${amt}</span>
+                    </div>
+                  </div>
+                `).join("")}
+              </aside>
+            </div>
+          `;
+        } else if (layout.id === "zen-canvas") {
+          root.innerHTML = `
+            <header class="sc-topbar" style="background:transparent;">
+              <span class="mono" style="font-size:11.5px; color:var(--ink-muted);">${style.name.toUpperCase()} · ZEN CANVAS</span>
+              <span class="sc-pill is-accent">${style.nameKr}</span>
+            </header>
+            <article class="ly-zen">
+              <div class="micro" style="margin-bottom:14px;">${style.demoScenario || "FOCUSED READING & WRITING SANCTUARY"}</div>
+              <h1 style="font-size:clamp(32px, 4.5vw, 44px); margin-bottom:28px;">${typo.sampleTitle}</h1>
+              <p style="font-size:16px; color:var(--ink-secondary); margin:0 0 22px;">
+                ${style.tagline}. 사이드바와 화려한 장식을 모두 걷어내고 64~74자 가독 폭에 집중할 때,
+                사용자는 도구의 복잡함이 아니라 자신의 생각과 기록에만 온전히 몰입할 수 있습니다.
+              </p>
+              <p style="font-size:16px; color:var(--ink-secondary); margin:0 0 32px;">
+                ${style.traits.join(". ")}. 본문과 배경 사이의 미세한 명도 균형이 수 시간 동안 화면을 바라봐도 피로하지 않은 디지털 지면을 완성합니다.
+              </p>
+              <div style="padding:20px 24px; background:var(--bg-surface); border:1px solid var(--border-hairline); border-radius:var(--radius-md); margin-bottom:32px;">
+                <div class="micro" style="margin-bottom:8px;">ANTI-PATTERN AVOIDED</div>
+                <div style="font-size:13.5px; color:var(--ink-secondary);">${style.avoid}</div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding-top:20px; border-top:1px solid var(--border-hairline);">
+                <span class="mono" style="font-size:12px; color:var(--ink-muted);">LINE-HEIGHT ${typo.bodyLineHeight} · KEEP-ALL</span>
+                <button class="sc-btn sc-btn-accent" type="button">초안 아카이브</button>
+              </div>
+            </article>
+          `;
+        } else if (layout.id === "split-workbench") {
+          const m = state.monthlySave, y = state.years, r = state.rate;
+          const months = y * 12, mr = r / 100 / 12;
+          const principal = m * months;
+          const future = mr > 0 ? Math.round(m * ((Math.pow(1 + mr, months) - 1) / mr)) : principal;
+          const gain = Math.max(0, future - principal);
+          const pct = Math.round((principal / future) * 100);
+          root.innerHTML = `
+            <header class="sc-topbar">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="mono" style="font-weight:600; letter-spacing:0.1em;">${style.name.toUpperCase()} WORKBENCH</span>
+                <span class="sc-pill">42 / 58 SPLIT</span>
+              </div>
+              <button class="sc-btn sc-btn-accent" type="button">시뮬레이션 저장</button>
+            </header>
+            <div class="ly-split">
+              <section style="padding:36px 32px; border-right:1px solid var(--border-hairline); display:flex; flex-direction:column; gap:26px;">
+                <div>
+                  <div class="micro">INPUT PARAMETERS</div>
+                  <h2 style="font-size:24px; margin-top:6px;">${style.demoScenario || "실시간 파라미터 제어"}</h2>
+                </div>
+                <label style="display:block;">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>월 적립 금액</span><strong class="mono">${m}만원</strong></div>
+                  <input data-range="monthlySave" type="range" min="20" max="500" step="10" value="${m}" style="width:100%; accent-color:var(--accent);" />
+                </label>
+                <label style="display:block;">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>운용 기간</span><strong class="mono">${y}년</strong></div>
+                  <input data-range="years" type="range" min="1" max="30" step="1" value="${y}" style="width:100%; accent-color:var(--accent);" />
+                </label>
+                <label style="display:block;">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>연 목표 수익률</span><strong class="mono">${r.toFixed(1)}%</strong></div>
+                  <input data-range="rate" type="range" min="1" max="15" step="0.5" value="${r}" style="width:100%; accent-color:var(--accent);" />
+                </label>
+                <div class="sc-card" style="margin-top:auto;">
+                  <div class="micro">STYLE TRAITS</div>
+                  <p style="margin:8px 0 0; font-size:13px; color:var(--ink-secondary);">${style.traits[0]}</p>
+                </div>
+              </section>
+              <section style="padding:44px 42px; background:var(--bg-surface); display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <div class="micro">LIVE PROJECTION OUTPUT</div>
+                  <div class="mono" style="font-size:52px; font-weight:600; letter-spacing:-0.03em; margin:14px 0 6px;">${(future / 10000).toFixed(2)}억원</div>
+                  <div style="font-size:14px; color:var(--ink-secondary);">예상 최종 평가액 (<span class="mono">${future.toLocaleString()}만원</span>)</div>
+                  <div style="margin:34px 0 14px;">
+                    <div style="display:flex; height:18px; border-radius:var(--radius-sm); overflow:hidden; border:1px solid var(--border-hairline);">
+                      <div style="width:${pct}%; background:var(--bg-elevated);"></div>
+                      <div style="width:${100 - pct}%; background:var(--accent);"></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:12.5px; color:var(--ink-secondary);">
+                      <span>납입 원금 ${pct}%</span>
+                      <span style="color:var(--accent); font-weight:600;">복리 수익 ${100 - pct}%</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; padding-top:24px; border-top:1px solid var(--border-hairline);">
+                  <div style="padding:18px; background:var(--bg-canvas); border:1px solid var(--border-hairline); border-radius:var(--radius-sm);">
+                    <div class="micro">총 납입 원금</div>
+                    <div class="mono" style="font-size:22px; font-weight:600; margin-top:6px;">${principal.toLocaleString()}만원</div>
+                  </div>
+                  <div style="padding:18px; background:var(--accent-subtle); border:1px solid var(--border-hairline); border-radius:var(--radius-sm);">
+                    <div class="micro">순수 복리 수익</div>
+                    <div class="mono" style="font-size:22px; font-weight:600; margin-top:6px; color:var(--accent);">+${gain.toLocaleString()}만원</div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          `;
+        } else {
+          // index-inspector
+          const items = [
+            { code: "ITEM-01", name: `${style.nameKr} 메인 서피스`, cat: "표면", spec: style.tokens.bgSurface, desc: style.traits[0] },
+            { code: "ITEM-02", name: "단일 절제 포인트 컬러", cat: "액센트", spec: style.tokens.accent, desc: style.traits[1] || style.tagline },
+            { code: "ITEM-03", name: "한글+영문 디스플레이 조판", cat: "타이포", spec: typo.nameKr, desc: style.traits[2] || "광학 자간과 keep-all 조판 적용" },
+            { code: "ITEM-04", name: "안티-패턴 가드레일", cat: "품질", spec: "10-GATE", desc: `제거 대상: ${style.avoid}` }
+          ];
+          const cur = items[state.selectedObj] || items[0];
+          root.innerHTML = `
+            <header class="sc-topbar">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="mono" style="font-weight:600; letter-spacing:0.1em;">${style.name.toUpperCase()} ARCHIVE</span>
+                <span class="sc-pill is-accent">${style.category || "INDEX"}</span>
+              </div>
+              <span class="mono" style="font-size:11.5px; color:var(--ink-muted);">${style.demoScenario || "INDEX & INSPECTOR"}</span>
+            </header>
+            <div class="ly-index">
+              <div style="padding:32px;">
+                <div class="micro" style="margin-bottom:16px;">CATALOG OBJECTS · 04</div>
+                <div class="ly-catalog">
+                  ${items.map((it, i) => `
+                    <button data-obj="${i}" type="button" class="sc-card" style="text-align:left; cursor:pointer; border-color:${i === state.selectedObj ? "var(--accent)" : "var(--border-hairline)"}; background:${i === state.selectedObj ? "var(--accent-subtle)" : "var(--bg-surface)"};">
+                      <div style="display:flex; justify-content:space-between; margin-bottom:14px;">
+                        <span class="mono" style="font-size:11px; color:var(--ink-muted);">${it.code}</span>
+                        <span class="sc-pill">${it.cat}</span>
+                      </div>
+                      <div style="font-size:16px; font-weight:600; color:var(--ink-primary); margin-bottom:6px;">${it.name}</div>
+                      <div class="mono" style="font-size:12px; color:var(--ink-muted);">${it.spec}</div>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+              <aside style="padding:32px; background:var(--bg-surface); border-left:1px solid var(--border-hairline); display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <div class="micro">INSPECTOR · ${cur.code}</div>
+                  <h2 style="font-size:26px; margin:10px 0 14px;">${cur.name}</h2>
+                  <p style="font-size:14px; color:var(--ink-secondary); margin:0 0 24px;">${cur.desc}</p>
+                  <div style="padding:14px 0; border-top:1px solid var(--border-hairline); border-bottom:1px solid var(--border-hairline); display:flex; justify-content:space-between;">
+                    <span style="color:var(--ink-muted);">스펙 값</span>
+                    <span class="mono">${cur.spec}</span>
+                  </div>
+                </div>
+                <button class="sc-btn sc-btn-accent" id="inspectorCopyBtn" style="width:100%; justify-content:center; margin-top:24px;" type="button">/디자인개편 프롬프트 복사</button>
+              </aside>
+            </div>
+          `;
+        }
+      }
+
+      async function copyCurrentPrompt() {
+        const text = DATA.generatePromptBrief(getStyle(), getLayout(), getTypo());
+        try { await navigator.clipboard.writeText(text); } catch {
+          const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+        }
+        toast(`${getStyle().nameKr} × ${getLayout().nameKr} /디자인개편 프롬프트를 복사했습니다.`);
+      }
+
+      document.getElementById("dockStyleSelect").addEventListener("change", (e) => {
+        state.styleId = e.target.value;
+        const p = getStyle();
+        state.layoutId = p.recommendedLayout;
+        state.typoId = p.recommendedTypo;
+        renderDock();
+        renderShowcase();
+      });
+
+      document.getElementById("dockLayoutSelect").addEventListener("change", (e) => {
+        state.layoutId = e.target.value;
+        renderShowcase();
+      });
+
+      document.getElementById("dockCopyPromptBtn").addEventListener("click", copyCurrentPrompt);
+
+      document.getElementById("dockToggleBtn").addEventListener("click", () => {
+        state.dockCollapsed = !state.dockCollapsed;
+        const dock = document.getElementById("floatingDock");
+        dock.classList.toggle("is-collapsed", state.dockCollapsed);
+        Array.from(dock.children).forEach((el) => {
+          if (el.id !== "dockToggleBtn" && el.id !== "dockSwatch") {
+            el.style.display = state.dockCollapsed ? "none" : "";
+          }
+        });
+        document.getElementById("dockToggleBtn").textContent = state.dockCollapsed ? "스타일 바 열기" : "접기";
+      });
+
+      document.addEventListener("click", (e) => {
+        const docBtn = e.target.closest("[data-doc]");
+        if (docBtn) { state.selectedDoc = Number(docBtn.dataset.doc); renderShowcase(); return; }
+        const tfBtn = e.target.closest("[data-tf]");
+        if (tfBtn) { state.tf = tfBtn.dataset.tf; renderShowcase(); return; }
+        const objBtn = e.target.closest("[data-obj]");
+        if (objBtn) { state.selectedObj = Number(objBtn.dataset.obj); renderShowcase(); return; }
+        if (e.target.closest("#inspectorCopyBtn")) copyCurrentPrompt();
+      });
+
+      document.addEventListener("input", (e) => {
+        const r = e.target.closest("[data-range]");
+        if (!r) return;
+        state[r.dataset.range] = Number(r.value);
+        renderShowcase();
+      });
+
+      renderDock();
+      renderShowcase();
+    })();
+  </script>
+</body>
+</html>

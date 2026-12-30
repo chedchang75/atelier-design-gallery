@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>ATELIER — 프리미엄 HTML 앱 양식 갤러리 &amp; 디자인 스튜디오</title>
+  <!-- Curated Korean + Latin + Mono Webfonts (graceful system fallback if offline) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- INLINE_STYLES_PLACEHOLDER -->
+</head>
+<body>
+  <!-- Persistent Architectural Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <rect x="1.5" y="1.5" width="15" height="15" rx="2" stroke="currentColor" stroke-width="1.4" />
+          <line x1="7" y1="1.5" x2="7" y2="16.5" stroke="currentColor" stroke-width="1.4" />
+          <line x1="7" y1="9.5" x2="16.5" y2="9.5" stroke="currentColor" stroke-width="1.4" />
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <span class="brand-title">ATELIER</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">HTML 앱 양식 갤러리</span>
+      </div>
+    </div>
+
+    <nav class="primary-nav" role="tablist" aria-label="스튜디오 섹션">
+      <button class="nav-tab is-active" data-view="recommender" role="tab" aria-selected="true">
+        <span class="tab-index">01</span> 맞춤 추천기
+      </button>
+      <button class="nav-tab" data-view="gallery" role="tab" aria-selected="false">
+        <span class="tab-index">02</span> 양식 갤러리
+      </button>
+      <button class="nav-tab" data-view="studio" role="tab" aria-selected="false">
+        <span class="tab-index">03</span> 라이브 스튜디오
+      </button>
+      <button class="nav-tab" data-view="rubric" role="tab" aria-selected="false">
+        <span class="tab-index">04</span> 탈-AI 검수표
+      </button>
+    </nav>
+
+    <div class="header-right">
+      <div class="active-combo-pill" id="headerComboPill" title="현재 선택된 디자인 조합">
+        <span class="combo-swatch" id="headerComboSwatch"></span>
+        <span class="combo-text" id="headerComboText">Swiss Porcelain</span>
+      </div>
+      <button class="btn btn-primary" id="openExportBtn" type="button">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M5.5 2.5H12.5V9.5M12 3L4 11M3 13.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        내보내기
+      </button>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <!-- VIEW 01: SMART RECOMMENDER -->
+    <section class="view-section is-active" id="view-recommender" role="tabpanel">
+      <div class="editorial-hero">
+        <div class="hero-lead">
+          <div class="micro-label">ANTI-AI-SLOP DESIGN SYSTEM · V2.1 MOBILE READY</div>
+          <h1 class="hero-title">
+            AI티를 완전히 지운<br />
+            <em>건축적 HTML 앱</em> 설계 표준
+          </h1>
+        </div>
+        <div class="hero-aside">
+          <p class="hero-desc">
+            앱의 성격·밀도·무드·핵심 인터랙션 4가지 축을 진단해 가장 완성도 높은
+            <strong>컬러 물성 × 레이아웃 구도 × 한글 타이포</strong> 조합을 즉시 도출합니다.
+            도출된 명세는 글로벌 스킬(<code>/디자인개편</code>)과 100% 동기화됩니다.
+          </p>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <span class="num" id="heroStyleCount">14</span>
+              <span class="metric-label">비-AI 컬러 시스템</span>
+            </div>
+            <div class="hero-metric">
+              <span class="num">06</span>
+              <span class="metric-label">건축 레이아웃 아키타입</span>
+            </div>
+            <div class="hero-metric">
+              <span class="num">06</span>
+              <span class="metric-label">한·영 타이포 페어링</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="recommender-grid">
+        <aside class="diagnostic-panel">
+          <div class="panel-header">
+            <span class="micro-label">STEP 01 · APP DIAGNOSIS</span>
+            <h2>만들려는 앱의 성격 진단</h2>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label" for="appGoalInput">만들 앱 이름 또는 목적 (프롬프트 자동 반영)</label>
+            <input
+              id="appGoalInput"
+              class="text-input"
+              type="text"
+              placeholder="예: 개인 자산 포트폴리오 대시보드, 독서 노트 정리 앱..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">1. 앱 도메인</div>
+            <div class="chip-grid" data-axis="domain">
+              <button class="choice-chip is-selected" data-value="productivity" type="button">생산성 / 업무</button>
+              <button class="choice-chip" data-value="analytics" type="button">금융 / 데이터</button>
+              <button class="choice-chip" data-value="editorial" type="button">글쓰기 / 읽기</button>
+              <button class="choice-chip" data-value="utility" type="button">유틸리티 / 도구</button>
+              <button class="choice-chip" data-value="developer" type="button">개발 / AI 툴</button>
+              <button class="choice-chip" data-value="personal" type="button">기록 / 습관</button>
+              <button class="choice-chip" data-value="showcase" type="button">전시 / 포트폴리오</button>
+              <button class="choice-chip" data-value="creative" type="button">크리에이티브</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">2. 정보 밀도</div>
+            <div class="segment-group" data-axis="density">
+              <button class="segment-btn" data-value="zen" type="button">여유 (Zen)</button>
+              <button class="segment-btn is-selected" data-value="balanced" type="button">균형</button>
+              <button class="segment-btn" data-value="cockpit" type="button">고밀도</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">3. 선호 브랜드 무드</div>
+            <div class="chip-grid" data-axis="mood">
+              <button class="choice-chip is-selected" data-value="crisp" type="button">스위스 정밀</button>
+              <button class="choice-chip" data-value="editorial" type="button">에디토리얼 지면</button>
+              <button class="choice-chip" data-value="dark" type="button">딥 다크 프로</button>
+              <button class="choice-chip" data-value="tactile" type="button">하드웨어 택타일</button>
+              <button class="choice-chip" data-value="calm" type="button">차분·자연</button>
+              <button class="choice-chip" data-value="luxury" type="button">갤러리·격식</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">4. 핵심 사용자 행동</div>
+            <div class="chip-grid" data-axis="interaction">
+              <button class="choice-chip is-selected" data-value="read" type="button">탐색·편집·기록</button>
+              <button class="choice-chip" data-value="monitor" type="button">지표·차트 모니터링</button>
+              <button class="choice-chip" data-value="create" type="button">입력→실시간 생성</button>
+              <button class="choice-chip" data-value="browse" type="button">필터링·카탈로그</button>
+              <button class="choice-chip" data-value="overview" type="button">요약·비대칭 허브</button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="recommendations-pane">
+          <div class="pane-topbar">
+            <div>
+              <span class="micro-label">STEP 02 · OPTIMIZED DIRECTIONS</span>
+              <h2>최적 추천 디자인 조합 TOP 3</h2>
+            </div>
+            <span class="mono-meta" id="recContextSummary">PRODUCTIVITY · BALANCED · CRISP</span>
+          </div>
+          <div class="rec-cards" id="recCardsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 02: CURATED GALLERY -->
+    <section class="view-section" id="view-gallery" role="tabpanel">
+      <div class="section-header-bar">
+        <div>
+          <span class="micro-label">CURATED STYLE CATALOG · SINGLE SOURCE OF TRUTH</span>
+          <h1 class="section-title">프리미엄 디자인 스타일 갤러리 &amp; 컬렉션 관리</h1>
+        </div>
+        <div class="gallery-action-bar">
+          <button class="btn btn-primary" id="openNewStyleBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            새 스타일 등록
+          </button>
+          <button class="btn btn-secondary" id="exportCatalogJsonBtn" type="button">JSON 내보내기</button>
+          <button class="btn btn-ghost" id="importCatalogJsonBtn" type="button">JSON 불러오기</button>
+          <input type="file" id="importCatalogFileInput" accept=".json,application/json" style="display:none;" />
+        </div>
+      </div>
+
+      <div class="gallery-toolbar-row">
+        <div class="filter-pills" id="galleryFilterPills">
+          <button class="filter-pill is-active" data-filter="all" type="button">전체</button>
+          <button class="filter-pill" data-filter="favorite" type="button">★ 즐겨찾기</button>
+          <button class="filter-pill" data-filter="custom" type="button">내 커스텀</button>
+          <button class="filter-pill" data-filter="light" type="button">라이트</button>
+          <button class="filter-pill" data-filter="dark" type="button">다크</button>
+          <button class="filter-pill" data-filter="editorial" type="button">에디토리얼</button>
+          <button class="filter-pill" data-filter="precision" type="button">정밀·데이터</button>
+        </div>
+        <div class="gallery-search-wrap">
+          <input id="gallerySearchInput" class="text-input gallery-search-input" type="search" placeholder="스타일명, 카테고리, 메모 검색..." autocomplete="off" />
+          <span class="mono-meta" id="galleryCount">14 / 14 STYLES</span>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- VIEW 03: LIVE REMIX STUDIO -->
+    <section class="view-section studio-section" id="view-studio" role="tabpanel">
+      <div class="studio-shell">
+        <aside class="studio-rail">
+          <div class="rail-group">
+            <div class="rail-group-head">
+              <span class="micro-label">01 · COLOR &amp; MATERIAL</span>
+              <span class="mono-meta" id="studioPaletteHex">#0F52BA</span>
+            </div>
+            <div class="palette-picker-list" id="studioPaletteList"></div>
+          </div>
+
+          <div class="rail-group">
+            <div class="rail-group-head">
+              <span class="micro-label">02 · LAYOUT ARCHETYPE</span>
+              <span class="mono-meta" id="studioLayoutRatio">220 | 290 | 1fr</span>
+            </div>
+            <div class="layout-picker-list" id="studioLayoutList"></div>
+          </div>
+
+          <div class="rail-group">
+            <div class="rail-group-head">
+              <span class="micro-label">03 · KOREAN TYPOGRAPHY</span>
+            </div>
+            <div class="typo-picker-list" id="studioTypoList"></div>
+          </div>
+        </aside>
+
+        <div class="studio-stage-wrap">
+          <div class="studio-toolbar">
+            <div class="toolbar-left">
+              <div class="compare-toggle" role="group" aria-label="비교 모드 전환">
+                <button class="compare-btn is-active" data-mode="atelier" type="button">Atelier 고급 양식</button>
+                <button class="compare-btn" data-mode="slop" type="button">기존 AI-Slop 비교</button>
+              </div>
+              <span class="toolbar-spec-badge" id="studioSpecSummary">Swiss Porcelain × Master-Detail Studio</span>
+            </div>
+
+            <div class="toolbar-right">
+              <div class="viewport-group" role="group" aria-label="뷰포트 크기">
+                <button class="vp-btn is-active" data-vp="desktop" type="button">Desktop</button>
+                <button class="vp-btn" data-vp="tablet" type="button">768px</button>
+                <button class="vp-btn" data-vp="mobile" type="button">390px</button>
+              </div>
+              <button class="btn btn-ghost" id="studioFullDemoBtn" type="button">풀페이지 ↗</button>
+              <button class="btn btn-secondary" id="studioExportBtn" type="button">추출</button>
+            </div>
+          </div>
+
+          <div class="stage-canvas-bg">
+            <div class="preview-frame is-desktop" id="livePreviewFrame"></div>
+          </div>
+
+          <div class="studio-footer-bar" id="studioFooterMeta"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 04: ANTI-AI-SLOP RUBRIC & AUDIT -->
+    <section class="view-section" id="view-rubric" role="tabpanel">
+      <div class="section-header-bar">
+        <div>
+          <span class="micro-label">QUALITY ENGINEERING · ANTI-SLOP STANDARD</span>
+          <h1 class="section-title">왜 AI티가 나는가? 구조적 해부와 10대 검수 기준</h1>
+        </div>
+        <div class="audit-score-box">
+          <span class="micro-label">PRE-SHIP AUDIT</span>
+          <span class="audit-score-num num" id="auditScoreDisplay">0 / 10</span>
+        </div>
+      </div>
+
+      <div class="dissection-grid" id="dissectionGrid"></div>
+
+      <div class="audit-panel">
+        <div class="audit-panel-head">
+          <div>
+            <span class="micro-label">MANDATORY SHIPPING GATE</span>
+            <h2>HTML 앱 배포 전 10대 품질 검수표</h2>
+          </div>
+          <div class="audit-actions">
+            <button class="btn btn-secondary" id="auditCheckAllBtn" type="button">전체 체크</button>
+            <button class="btn btn-ghost" id="auditResetBtn" type="button">초기화</button>
+          </div>
+        </div>
+        <div class="audit-progress-track">
+          <div class="audit-progress-fill" id="auditProgressFill"></div>
+        </div>
+        <div class="audit-list" id="auditList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- IN-APP FULLSCREEN SHOWCASE OVERLAY (100% Standalone Mobile-Safe!) -->
+  <div class="full-showcase-overlay" id="fullShowcaseOverlay" aria-hidden="true">
+    <div class="full-showcase-body" id="fullShowcaseBody"></div>
+    <div class="full-showcase-dock">
+      <div class="full-showcase-dock-group">
+        <select class="dock-select-inline" id="fsStyleSelect" aria-label="스타일 선택"></select>
+        <select class="dock-select-inline" id="fsLayoutSelect" aria-label="레이아웃 선택"></select>
+      </div>
+      <div class="full-showcase-dock-group">
+        <button class="dock-btn-inline is-primary" id="fsCopyPromptBtn" type="button">프롬프트 복사</button>
+        <button class="dock-btn-inline" id="fsCloseBtn" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER EXPORT DRAWER -->
+  <div class="drawer-backdrop" id="exportDrawerBackdrop" aria-hidden="true"></div>
+  <aside class="export-drawer" id="exportDrawer" aria-hidden="true" aria-label="디자인 명세 및 코드 내보내기">
+    <div class="drawer-head">
+      <div>
+        <span class="micro-label">PRODUCTION EXPORT</span>
+        <h2 id="drawerComboTitle">Swiss Porcelain × Master-Detail</h2>
+      </div>
+      <button class="icon-btn" id="closeDrawerBtn" type="button" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button class="drawer-tab is-active" data-export-tab="prompt" type="button">AI 프롬프트 지시서</button>
+      <button class="drawer-tab" data-export-tab="css" type="button">CSS 디자인 토큰</button>
+      <button class="drawer-tab" data-export-tab="html" type="button">HTML 스타터 파일</button>
+    </div>
+
+    <div class="drawer-helper" id="drawerHelperText">
+      새 HTML 앱을 만들 때 이 지시서를 그대로 붙여넣으면 선택한 컬러·구도·타이포와 탈-AI 규칙이 즉시 적용됩니다.
+    </div>
+
+    <div class="drawer-code-wrap">
+      <pre class="code-block" id="exportCodeOutput"></pre>
+    </div>
+
+    <div class="drawer-foot">
+      <button class="btn btn-secondary" id="downloadStarterBtn" type="button">starter.html 다운로드</button>
+      <button class="btn btn-primary" id="copyExportBtn" type="button">클립보드 복사</button>
+    </div>
+  </aside>
+
+  <!-- CUSTOM STYLE MODAL -->
+  <div class="drawer-backdrop" id="styleModalBackdrop" aria-hidden="true"></div>
+  <section class="style-modal" id="styleModal" aria-hidden="true" aria-label="새 디자인 스타일 등록">
+    <div class="drawer-head">
+      <div>
+        <span class="micro-label">PERSONAL STYLE COLLECTION</span>
+        <h2 id="styleModalTitle">새 디자인 스타일 등록</h2>
+      </div>
+      <button class="icon-btn" id="closeStyleModalBtn" type="button" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <form id="customStyleForm" class="style-modal-body">
+      <div class="custom-preview-strip" id="customLivePreview"></div>
+
+      <div class="form-grid-2">
+        <label class="form-field">
+          <span>영문 스타일명 *</span>
+          <input name="name" class="text-input" required placeholder="예: Kyoto Slate" />
+        </label>
+        <label class="form-field">
+          <span>한글 스타일명 *</span>
+          <input name="nameKr" class="text-input" required placeholder="예: 교토 슬레이트" />
+        </label>
+      </div>
+
+      <div class="form-grid-2">
+        <label class="form-field">
+          <span>카테고리</span>
+          <input name="category" class="text-input" placeholder="예: 사내 대시보드, 금융, 기록" value="커스텀" />
+        </label>
+        <label class="form-field">
+          <span>레퍼런스 / 영감</span>
+          <input name="inspiration" class="text-input" placeholder="예: Aesop · Linear · 개인 취향" />
+        </label>
+      </div>
+
+      <label class="form-field">
+        <span>한 줄 설명 (Tagline)</span>
+        <input name="tagline" class="text-input" placeholder="예: 차분한 회색 바탕에 딥 그린 포인트로 집중도를 높인 스타일" />
+      </label>
+
+      <div class="form-grid-3">
+        <label class="form-field">
+          <span>극성 (Polarity)</span>
+          <select name="polarity" class="text-input">
+            <option value="light">라이트 (Light)</option>
+            <option value="dark">다크 (Dark)</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>추천 레이아웃</span>
+          <select name="recommendedLayout" class="text-input" id="customLayoutSelect"></select>
+        </label>
+        <label class="form-field">
+          <span>추천 타이포</span>
+          <select name="recommendedTypo" class="text-input" id="customTypoSelect"></select>
+        </label>
+      </div>
+
+      <div class="color-picker-grid">
+        <label class="color-field">
+          <span>Canvas (60%)</span>
+          <div class="color-input-row">
+            <input type="color" name="bgCanvas" value="#F5F4F0" />
+            <code data-hex-for="bgCanvas">#F5F4F0</code>
+          </div>
+        </label>
+        <label class="color-field">
+          <span>Surface (30%)</span>
+          <div class="color-input-row">
+            <input type="color" name="bgSurface" value="#FFFFFF" />
+            <code data-hex-for="bgSurface">#FFFFFF</code>
+          </div>
+        </label>
+        <label class="color-field">
+          <span>Elevated</span>
+          <div class="color-input-row">
+            <input type="color" name="bgElevated" value="#EAE8E1" />
+            <code data-hex-for="bgElevated">#EAE8E1</code>
+          </div>
+        </label>
+        <label class="color-field">
+          <span>Ink Primary</span>
+          <div class="color-input-row">
+            <input type="color" name="inkPrimary" value="#161614" />
+            <code data-hex-for="inkPrimary">#161614</code>
+          </div>
+        </label>
+        <label class="color-field">
+          <span>Ink Secondary</span>
+          <div class="color-input-row">
+            <input type="color" name="inkSecondary" value="#57554E" />
+            <code data-hex-for="inkSecondary">#57554E</code>
+          </div>
+        </label>
+        <label class="color-field">
+          <span>Single Accent (≤10%)</span>
+          <div class="color-input-row">
+            <input type="color" name="accent" value="#1E5B4C" />
+            <code data-hex-for="accent">#1E5B4C</code>
+          </div>
+        </label>
+      </div>
+
+      <div class="form-grid-2">
+        <label class="form-field">
+          <span>모서리 곡률</span>
+          <select name="radiusPreset" class="text-input">
+            <option value="sharp">날렵한 건축형 (2px / 4px)</option>
+            <option value="balanced" selected>균형형 (4px / 8px)</option>
+            <option value="soft">부드러운 여백형 (6px / 10px)</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>내 메모 (용도·주의사항)</span>
+          <input name="note" class="text-input" placeholder="예: 다음 분기 개인 자산 앱에 적용 예정" />
+        </label>
+      </div>
+
+      <div class="style-modal-foot">
+        <button class="btn btn-ghost" id="cancelStyleModalBtn" type="button">취소</button>
+        <button class="btn btn-primary" type="submit">갤러리에 저장</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- INLINE MEMO MODAL (Mobile-safe replacement for window.prompt) -->
+  <div class="drawer-backdrop" id="memoModalBackdrop" aria-hidden="true"></div>
+  <section class="memo-modal" id="memoModal" aria-hidden="true" aria-label="스타일 메모 편집">
+    <div class="drawer-head">
+      <div>
+        <span class="micro-label">STYLE MEMO</span>
+        <h2 id="memoModalTitle">스타일 메모</h2>
+      </div>
+      <button class="icon-btn" id="closeMemoModalBtn" type="button" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <form id="memoForm" class="style-modal-body">
+      <textarea id="memoTextarea" class="memo-textarea" placeholder="이 스타일을 적용할 프로젝트나 수정 포인트를 적어두세요. (비우고 저장하면 삭제됩니다)"></textarea>
+      <div class="style-modal-foot">
+        <button class="btn btn-ghost" id="cancelMemoBtn" type="button">취소</button>
+        <button class="btn btn-primary" type="submit">메모 저장</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- INLINE_SCRIPTS_PLACEHOLDER -->
+</body>
+</html>
