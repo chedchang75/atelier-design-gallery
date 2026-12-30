@@ -9,6 +9,22 @@ description: >-
 
 Use this skill to deliver museum-grade, non-AI-cliché HTML applications with domain-matched layouts, restrained 60-30-10 color materiality, refined Korean+Latin typography, and tactile micro-interactions.
 
+## Instant Shortcut Command: `/디자인개편 갤러리`
+
+If the user invokes `/디자인개편 갤러리` (or `/디자인개편 갤러리 열어줘`, `/디자인개편 갤러리 보기`, `/디자인개편 gallery`, optionally followed by a style name):
+- **Do NOT run the 5-phase app build workflow.**
+- Determine the target URL:
+  - Default: `https://chedchang75.github.io/atelier-design-gallery/`
+  - If a specific style ID or name is mentioned (e.g., `/디자인개편 갤러리 서울 갤러리`), resolve its `id` from `catalog/styles.json` and open `https://chedchang75.github.io/atelier-design-gallery/showcase.html?style=<id>`.
+- **Immediately open the URL in the user's browser**:
+  - Windows (`pwsh`): `Start-Process "<URL>"`
+  - macOS: `open "<URL>"`
+  - Linux: `xdg-open "<URL>"`
+  *(If shell launching is unavailable in a remote/cloud environment, delegate to the `browser` subagent or present the clickable link directly.)*
+- Reply concisely with the clickable GitHub Pages URL so the user can also tap it on mobile or bookmark it.
+
+---
+
 ## Single Source of Truth (Cross-Environment Local + GitHub Sync)
 
 This skill connects to the user's live **ATELIER Design Style Gallery**, hosted on GitHub so it works identically in **any environment (PC, Mac, Linux, Cloud, Mobile)**:
